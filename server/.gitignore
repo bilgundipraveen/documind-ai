@@ -1,0 +1,12 @@
+server/.venv/
+server/node_modules/
+server/client/node_modules/
+server/client/dist/
+
+server/.env
+
+server/faiss_index/
+server/uploaded_docs/
+server/uploads/
+
+__pycache__/

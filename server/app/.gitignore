@@ -1,0 +1,8 @@
+.venv
+node_modules
+.env
+__pycache__
+faiss_index
+uploaded_docs
+uploads
+dist

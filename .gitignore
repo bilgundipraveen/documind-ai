@@ -1,0 +1,30 @@
+# Environment variables
+.env
+
+# Python virtual environment
+.venv/
+venv/
+env/
+
+# Node modules
+node_modules/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# FAISS index (generated)
+faiss_index/
+
+# Uploaded files
+uploaded_docs/
+uploads/
+extracted_images/
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
