@@ -1,12 +1,27 @@
-server/.venv/
-server/node_modules/
-server/client/node_modules/
-server/client/dist/
 
-server/.env
+# Virtual environments
+.venv/
+venv/
 
-server/faiss_index/
-server/uploaded_docs/
-server/uploads/
+# Environment variables
+.env
+.env.*
+!.env.example
 
+# Python cache
 __pycache__/
+*.pyc
+.pytest_cache/
+
+# Generated files
+faiss_index/
+uploaded_docs/
+uploads/
+extracted_images/
+
+# Node dependencies
+node_modules/
+dist/
+
+# Logs
+*.log

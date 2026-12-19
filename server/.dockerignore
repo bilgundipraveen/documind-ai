@@ -1,0 +1,12 @@
+.env
+.env.*
+.venv
+venv
+**/__pycache__
+data
+uploaded_docs
+extracted_images
+faiss_index
+*.db
+*.sqlite*
+.git

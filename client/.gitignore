@@ -1,24 +1,41 @@
-# Logs
-logs
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Node.js dependencies
+node_modules/
+dist/
+
+# Generated vector database
+faiss_index/
+
+# Uploaded documents and extracted images
+uploaded_docs/
+uploads/
+extracted_images/
+
+# Logs and coverage reports
 *.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
+.coverage
+htmlcov/
 
-node_modules
-dist
-dist-ssr
-*.local
+# IDE configuration
+.vscode/
+.idea/
 
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
+# Operating system files
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+Thumbs.db

@@ -1,0 +1,53 @@
+services:
+  backend:
+    build: ./server
+    environment:
+      APP_ENV: production
+      BASE_URL: "https://${DOCUMIND_DOMAIN:?Set DOCUMIND_DOMAIN}"
+      ALLOWED_ORIGINS: "https://${DOCUMIND_DOMAIN:?Set DOCUMIND_DOMAIN}"
+      ALLOWED_HOSTS: "${DOCUMIND_DOMAIN:?Set DOCUMIND_DOMAIN}"
+      GROQ_API_KEY: "${GROQ_API_KEY:?Set GROQ_API_KEY}"
+      LLM_MODEL: "${LLM_MODEL:-openai/gpt-oss-120b}"
+      DOCUMIND_DATA_ROOT: /data
+      ALLOW_GUESTS: "${ALLOW_GUESTS:-false}"
+      ALLOW_REGISTRATION: "${ALLOW_REGISTRATION:-false}"
+      ENABLE_API_DOCS: "false"
+      HF_HOME: /models/hf
+    volumes:
+      - documind_data:/data
+      - model_cache:/models
+    networks:
+      - documind
+    restart: unless-stopped
+    # Private network only. Never publish port 8000 in production.
+  gateway:
+    build:
+      context: ./client
+      args:
+        VITE_ALLOW_GUESTS: "${ALLOW_GUESTS:-false}"
+        VITE_ALLOW_REGISTRATION: "${ALLOW_REGISTRATION:-false}"
+    environment:
+      DOCUMIND_DOMAIN: "${DOCUMIND_DOMAIN:?Set DOCUMIND_DOMAIN}"
+      ADMIN_CIDR: "${ADMIN_CIDR:?Set your own administrator IP or VPN CIDR}"
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      documind:
+        ipv4_address: 172.28.140.10
+    restart: unless-stopped
+networks:
+  documind:
+    ipam:
+      config:
+        - subnet: 172.28.140.0/24
+volumes:
+  documind_data:
+  model_cache:
+  caddy_data:
+  caddy_config:

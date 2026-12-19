@@ -1,0 +1,66 @@
+
+# ==========================================
+# FastAPI and Backend
+# ==========================================
+fastapi==0.135.3
+uvicorn==0.44.0
+starlette==1.0.0
+python-multipart==0.0.24
+pydantic==2.12.5
+pydantic_core==2.41.5
+annotated-doc==0.0.4
+annotated-types==0.7.0
+anyio==4.13.0
+click==8.3.2
+colorama==0.4.6
+h11==0.16.0
+idna==3.11
+typing-inspection==0.4.2
+typing_extensions==4.15.0
+
+# ==========================================
+# Large Language Models
+# ==========================================
+groq
+
+# ==========================================
+# RAG Framework
+# ==========================================
+langchain
+langchain-community
+langchain-huggingface
+langchain-text-splitters
+langchain-core
+# ==========================================
+# Embeddings and Machine Learning
+# ==========================================
+sentence-transformers
+transformers
+torch
+numpy
+
+# ==========================================
+# Vector Database
+# ==========================================
+faiss-cpu
+
+# ==========================================
+# PDF Processing
+# ==========================================
+pypdf
+PyMuPDF
+
+# ==========================================
+# OCR and Image Processing
+# ==========================================
+pytesseract
+pdf2image
+Pillow
+
+# ==========================================
+# Environment Configuration
+# ==========================================
+python-dotenv
+
+SQLAlchemy>=2.0,<2.1
+argon2-cffi>=23.1,<26
