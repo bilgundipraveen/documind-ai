@@ -1,6 +1,6 @@
 <div align="center">
 
-# ✦ DocuMind AI
+# ✦ DocuMind AI — AI-Powered Document Intelligence
 
 ### Turn documents into answers, insights and study material.
 
@@ -122,8 +122,8 @@ Source-reference and arithmetic checks passed for this sample. They do not estab
 ### 1. Clone the repository
 
 ```powershell
-git clone https://github.com/bilgundipraveen/smart-doc-analyzer.git
-cd smart-doc-analyzer
+git clone https://github.com/bilgundipraveen/documind-ai.git
+cd documind-ai
 ```
 
 ### 2. Start the backend (Windows PowerShell)

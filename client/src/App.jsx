@@ -691,7 +691,7 @@ function AuthScreen({ onAuthenticated, notice, checking, retry, recover, hasSave
     <button className="theme-toggle auth-theme" onClick={()=>setDark(x=>!x)} aria-label="Toggle theme">{dark?"☀":"☾"}</button>
     <div className="auth-layout">
       <section className="auth-story">
-        <div className="brand"><div className="brand-icon">✦</div><div><strong>DocuMind AI</strong><small>Smart Document Analyzer</small></div></div>
+        <div className="brand"><div className="brand-icon">✦</div><div><strong>DocuMind AI</strong><small>AI-Powered Document Intelligence</small></div></div>
         <div><h1>Understand your documents. Remember what matters.</h1><p>Ask questions, explore source citations and turn your documents into personalized study material.</p><ul><li>✓ Private document workspaces</li><li>✓ Multilingual document intelligence</li><li>✓ Saved conversations and study tools</li></ul></div>
         <small>Document Studio</small>
       </section>
@@ -982,7 +982,7 @@ function DocumentStudio({token,user,onLogout,onExpired,onOpenAdmin}) {
 
   useEffect(() => {
     const oldTitle = document.title;
-    document.title = "✦ DocuMind AI — Document Studio";
+    document.title = "✦ DocuMind AI — AI-Powered Document Intelligence";
     return () => { document.title = oldTitle; };
   }, []);
 
@@ -1582,7 +1582,7 @@ function DocumentStudio({token,user,onLogout,onExpired,onOpenAdmin}) {
       {mobileNavOpen && <button className="nav-backdrop" aria-label="Close document sidebar" onClick={()=>setMobileNavOpen(false)}/>}
       <aside className="sidebar" id="document-sidebar" aria-label="Document and study tools">
         <button ref={mobileCloseRef} className="mobile-close" aria-label="Close document tools" onClick={()=>{setMobileNavOpen(false);mobileToggleRef.current?.focus();}}>×</button>
-        <div className="brand"><div className="brand-icon"><span>✦</span></div><div><strong>DocuMind AI</strong><small>Smart Document Analyzer</small></div></div>
+        <div className="brand"><div className="brand-icon"><span>✦</span></div><div><strong>DocuMind AI</strong><small>AI-Powered Document Intelligence</small></div></div>
         <button className="primary new-session" disabled={busy} onClick={newChat}><Mark name="+"/> New workspace</button>
         <section className="history-panel" aria-labelledby="history-heading">
           <div className="history-heading"><h2 id="history-heading">Previous chats</h2><span className="history-count" aria-label={`${workspaces.length} saved workspaces`}>{workspaces.length}</span><button type="button" className="history-refresh" disabled={busy} title="Refresh chat history" aria-label="Refresh chat history" onClick={refreshWorkspaces}>↻</button></div>

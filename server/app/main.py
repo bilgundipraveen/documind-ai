@@ -30,13 +30,13 @@ async def lifespan(app: FastAPI):
     # create_all and counter seeding are repeatable; existing rows are preserved.
     initialize_database()
     logger.info("Required directories and database schema initialized.")
-    logger.info("Smart Document Analyzer API is starting up...")
+    logger.info("DocuMind AI — Document Intelligence API is starting up...")
     yield
-    logger.info("Smart Document Analyzer API is shutting down.")
+    logger.info("DocuMind AI — Document Intelligence API is shutting down.")
 
 
 app = FastAPI(
-    title="Smart Document Analyzer API",
+    title="DocuMind AI — Document Intelligence API",
     description="Multilingual RAG-based document analysis API with OCR, semantic search and streaming responses.",
     version="1.0.0",
     lifespan=lifespan,
@@ -75,7 +75,7 @@ app.include_router(admin.router, prefix=API_PREFIX)
 
 @app.get("/", tags=["Root"])
 def home():
-    return {"status": "running", "service": "Smart Document Analyzer API",
+    return {"status": "running", "service": "DocuMind AI — Document Intelligence API",
             "version": app.version, "docs": "/docs" if ENABLE_API_DOCS else None}
 
 
